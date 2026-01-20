@@ -1,0 +1,202 @@
+:root {
+    --bg-color: #f0f4f8;
+    --text-color: #333;
+    --primary-color: #0066ff;
+    --font-family: 'Poppins', sans-serif;
+    --header-font: 'Helvetica', 'Arial', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    font-family: var(--font-family);
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.main-app {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+}
+
+/* --- Top Section --- */
+.top-section {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #ffffff;
+    border-bottom: 1px solid #ddd;
+    gap: 1rem;
+    font-family: var(--header-font);
+    /* Updated Header Font */
+}
+
+.top-section h1 {
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    color: var(--text-color);
+    font-weight: bold;
+    letter-spacing: -1px;
+}
+
+.controls-top {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.controls-top select,
+.controls-top input {
+    padding: 0.6rem 1.2rem;
+    font-size: 1rem;
+    border: 2px solid #eee;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: var(--font-family);
+    background-color: #fafafa;
+    transition: border-color 0.2s;
+}
+
+.controls-top select:hover,
+.controls-top input:hover,
+.controls-top input:focus {
+    border-color: #ccc;
+    outline: none;
+}
+
+.controls-top input {
+    cursor: text;
+    width: 250px;
+    /* Specific width for input */
+}
+
+/* --- Palette Strip (Middle 65%) --- */
+.palette-strip {
+    height: 65%;
+    /* Updated to 65% */
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    padding: 0 4rem;
+    /* Added left and right padding */
+    gap: 1.5rem;
+    /* Space between boxes */
+    background-color: var(--bg-color);
+    /* Matches body bg */
+    align-items: center;
+    /* Vertically center the boxes in the strip */
+}
+
+.color-box {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    /* Stack content vertically */
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border-radius: 12px;
+    /* Rounded corners for cleaner look */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.color-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.color-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+    opacity: 1;
+    /* Always visible */
+}
+
+.hex-text {
+    font-size: 1.2rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.copy-btn {
+    padding: 0.6rem 1.5rem;
+    border: none;
+    border-radius: 6px;
+    background-color: rgba(255, 255, 255, 0.2);
+    color: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    backdrop-filter: blur(5px);
+    transition: background-color 0.2s, transform 0.1s;
+    border: 1px solid currentColor;
+    /* Keep border for contrast */
+    font-family: var(--font-family);
+}
+
+.copy-btn:hover {
+    background-color: rgba(255, 255, 255, 0.4);
+}
+
+.copy-btn:active {
+    transform: scale(0.95);
+}
+
+/* --- Bottom Section --- */
+.bottom-section {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #ffffff;
+    border-top: 1px solid #ddd;
+}
+
+#generateBtn {
+    padding: 1rem 3rem;
+    font-size: 1.1rem;
+    background-color: #111;
+    /* More premium black button */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.2s, transform 0.2s;
+    font-family: var(--font-family);
+    font-weight: 600;
+}
+
+#generateBtn:hover {
+    background-color: #333;
+    transform: translateY(-2px);
+}
+
+#generateBtn:active {
+    transform: translateY(0);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .palette-strip {
+        padding: 0 1rem;
+        gap: 0.5rem;
+    }
+
+    .hex-text {
+        font-size: 1rem;
+    }
+}

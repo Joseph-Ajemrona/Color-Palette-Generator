@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Palette Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="class.css">
+</head>
+
+<body>
+
+    <div class="main-app">
+        <header class="top-section">
+            <h1>Color Palette Generator</h1>
+            <div class="controls-top">
+                <input type="text" id="colorInput" placeholder="Enter Hex (e.g. #30458C)">
+                <select id="harmonySelect">
+                    <option value="analogous">Analogous</option>
+                    <option value="monochromatic">Monochromatic</option>
+                    <option value="triadic">Triadic</option>
+                    <option value="compound">Compound</option>
+                    <option value="complementary">Complementary</option>
+                </select>
+            </div>
+        </header>
+
+        <section class="palette-strip">
+            <div class="color-box" id="box1">
+                <div class="color-info">
+                    <span class="hex-text" id="hex1">#000000</span>
+                    <button class="copy-btn" data-target="hex1">Copy</button>
+                </div>
+            </div>
+            <div class="color-box" id="box2">
+                <div class="color-info">
+                    <span class="hex-text" id="hex2">#000000</span>
+                    <button class="copy-btn" data-target="hex2">Copy</button>
+                </div>
+            </div>
+            <div class="color-box" id="box3">
+                <div class="color-info">
+                    <span class="hex-text" id="hex3">#000000</span>
+                    <button class="copy-btn" data-target="hex3">Copy</button>
+                </div>
+            </div>
+            <div class="color-box" id="box4">
+                <div class="color-info">
+                    <span class="hex-text" id="hex4">#000000</span>
+                    <button class="copy-btn" data-target="hex4">Copy</button>
+                </div>
+            </div>
+            <div class="color-box" id="box5">
+                <div class="color-info">
+                    <span class="hex-text" id="hex5">#000000</span>
+                    <button class="copy-btn" data-target="hex5">Copy</button>
+                </div>
+            </div>
+        </section>
+
+        <footer class="bottom-section">
+            <button id="generateBtn">Generate Palette</button>
+        </footer>
+    </div>
+
+    <script src="./class.js"></script>
+</body>
+
+</html>
